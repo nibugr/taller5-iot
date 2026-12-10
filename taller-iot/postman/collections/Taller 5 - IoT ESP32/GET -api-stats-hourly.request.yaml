@@ -1,0 +1,5 @@
+$kind: http-request
+name: GET /api/stats/hourly
+url: "{{baseUrl}}/api/stats/hourly"
+method: GET
+order: 9000

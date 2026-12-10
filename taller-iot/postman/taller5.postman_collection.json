@@ -1,0 +1,76 @@
+{
+  "info": {
+    "name": "Taller 5 - IoT ESP32",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" }
+  ],
+  "item": [
+    {
+      "name": "POST /sensor-data (lectura normal)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"deviceId\": \"esp32_1\",\n  \"temperatura\": 24.35,\n  \"humedad\": 58.20,\n  \"nivelAgua\": 3\n}" },
+        "url": { "raw": "{{baseUrl}}/sensor-data", "host": ["{{baseUrl}}"], "path": ["sensor-data"] }
+      }
+    },
+    {
+      "name": "POST /sensor-data (alerta temperatura alta)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"deviceId\": \"esp32_1\",\n  \"temperatura\": 34.10,\n  \"humedad\": 40.00,\n  \"nivelAgua\": 3\n}" },
+        "url": { "raw": "{{baseUrl}}/sensor-data", "host": ["{{baseUrl}}"], "path": ["sensor-data"] }
+      }
+    },
+    {
+      "name": "POST /sensor-data (alerta nivel de agua bajo)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"deviceId\": \"esp32_1\",\n  \"temperatura\": 22.00,\n  \"humedad\": 65.50,\n  \"nivelAgua\": 0\n}" },
+        "url": { "raw": "{{baseUrl}}/sensor-data", "host": ["{{baseUrl}}"], "path": ["sensor-data"] }
+      }
+    },
+    {
+      "name": "POST /sensor-data (valores como texto, como en el PDF)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"deviceId\": \"esp32_1\",\n  \"temperatura\": \"25.10\",\n  \"humedad\": \"61.00\",\n  \"nivelAgua\": 2\n}" },
+        "url": { "raw": "{{baseUrl}}/sensor-data", "host": ["{{baseUrl}}"], "path": ["sensor-data"] }
+      }
+    },
+    {
+      "name": "POST /sensor-data (INVÁLIDO nivelAgua=7, debe dar 422)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"deviceId\": \"esp32_1\",\n  \"temperatura\": 24.00,\n  \"humedad\": 50.00,\n  \"nivelAgua\": 7\n}" },
+        "url": { "raw": "{{baseUrl}}/sensor-data", "host": ["{{baseUrl}}"], "path": ["sensor-data"] }
+      }
+    },
+    {
+      "name": "GET /health",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"] } }
+    },
+    {
+      "name": "GET /api/latest",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/latest", "host": ["{{baseUrl}}"], "path": ["api", "latest"] } }
+    },
+    {
+      "name": "GET /api/history (últimos 10)",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/history?limit=10", "host": ["{{baseUrl}}"], "path": ["api", "history"], "query": [{ "key": "limit", "value": "10" }] } }
+    },
+    {
+      "name": "GET /api/stats/hourly",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/stats/hourly", "host": ["{{baseUrl}}"], "path": ["api", "stats", "hourly"] } }
+    },
+    {
+      "name": "GET /api/summary",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/summary", "host": ["{{baseUrl}}"], "path": ["api", "summary"] } }
+    }
+  ]
+}

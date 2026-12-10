@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 7e08930a-652d-410e-8922-f016ae94ef0c
+
+cloudResources:
+  collections:
+    ../postman/collections/Taller 5 - IoT ESP32: 74aa66c0-a9d2-47c2-b5c8-c2661beae92c
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

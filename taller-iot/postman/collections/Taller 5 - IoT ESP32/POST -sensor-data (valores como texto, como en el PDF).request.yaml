@@ -1,0 +1,16 @@
+$kind: http-request
+name: POST /sensor-data (valores como texto, como en el PDF)
+url: "{{baseUrl}}/sensor-data"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "deviceId": "esp32_1",
+      "temperatura": "25.10",
+      "humedad": "61.00",
+      "nivelAgua": 2
+    }
+order: 4000

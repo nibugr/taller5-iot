@@ -1,0 +1,7 @@
+$kind: http-request
+name: GET /api/history (últimos 10)
+url: "{{baseUrl}}/api/history?limit=10"
+method: GET
+queryParams:
+  limit: "10"
+order: 8000
